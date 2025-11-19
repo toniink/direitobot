@@ -1,0 +1,55 @@
+{
+  "start": {
+    "message": "Olá! Seja bem-vindo(a). Sou seu assistente virtual jurídico. Como posso te ajudar hoje?",
+    "type": "buttons",
+    "options": [
+      { "label": "Dúvida Rápida", "nextStep": "generic_doubt" },
+      { "label": "Análise de Notificação", "nextStep": "request_upload" },
+      { "label": "Dúvida Laboral", "nextStep": "generic_doubt" }
+    ]
+  },
+  "generic_doubt": {
+    "message": "Esta funcionalidade ainda está em desenvolvimento. Por favor, reinicie para testar a análise de documentos.",
+    "type": "buttons",
+    "options": [{ "label": "Reiniciar", "nextStep": "start" }]
+  },
+  "request_upload": {
+    "message": "Certo. Para analisar sua notificação judicial, por favor, envie o arquivo PDF clicando no botão abaixo.",
+    "type": "upload",
+    "nextStep": "analyzing"
+  },
+  "analyzing": {
+    "message": "Recebido. Estou lendo o documento e verificando prazos processuais, aguarde um instante...",
+    "type": "wait",
+    "nextStep": "analysis_result",
+    "delay": 3000
+  },
+  "analysis_result": {
+    "message": "Analisei sua notificação. Trata-se de uma intimação de **Execução de Alimentos**.\n\n**🚨 ATENÇÃO AO PRAZO:**\nO documento cita o pagamento em **3 dias**. Isso geralmente indica risco de **Prisão Civil** caso não haja manifestação.\n\n**O que você precisa fazer AGORA:**\n1. **Verifique os Recibos:** Junte os comprovantes dos meses cobrados.\n2. **Justificativa:** Se não puder pagar tudo, você deve provar o motivo (ex: desemprego, doença) imediatamente.\n3. **Proposta:** O pagamento parcial não impede a prisão, mas demonstra boa-fé. Tente propor um parcelamento formalmente.",
+    "type": "buttons",
+    "options": [
+      { "label": "Tenho mais dúvidas", "nextStep": "generic_doubt" },
+      { "label": "Onde buscar ajuda?", "nextStep": "more_guidelines" },
+      { "label": "Quero um advogado", "nextStep": "lawyer_contact" }
+    ]
+  },
+  "more_guidelines": {
+    "message": "**Onde conseguir defesa gratuita:**\n\nSe você não tem condições de pagar um advogado particular, o Estado fornece a **Defensoria Pública** para casos de Família e Pensão.\n\n📞 **Canais de Atendimento:**\n- Disque Defensoria: **129** (Ligação Gratuita)\n- Ou procure o fórum mais próximo da sua cidade.\n\n⚠️ **Importante:** Não deixe o prazo de 3 dias passar sem procurar um desses órgãos.",
+    "type": "buttons",
+    "options": [
+      { "label": "Voltar ao início", "nextStep": "start" },
+      { "label": "Falar com Advogado Pago", "nextStep": "lawyer_contact" },
+      { "label": "Encerrar Atendimento", "nextStep": "end_chat" }
+    ]
+  },
+  "lawyer_contact": {
+      "message": "Entendido. Vou te redirecionar para nossa lista de advogados especialistas em Direito de Família.",
+      "type": "redirect",
+      "target": "index.html"
+  },
+  "end_chat": {
+    "message": "Atendimento finalizado. Espero ter ajudado a esclarecer sua situação! Boa sorte.",
+    "type": "redirect",
+    "target": "index.html"
+  }
+}
